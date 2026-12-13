@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="DIGITAL CAREER AI — Цифрлық мамандықтарға сұранысты болжау және AI мансап кеңесшісі" />
+  <title>DIGITAL CAREER AI — Цифрлық мамандықтардың болашағы</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/variables.css" />
+  <link rel="stylesheet" href="/css/main.css" />
+  <link rel="stylesheet" href="/css/components.css" />
+  <link rel="stylesheet" href="/css/responsive.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="#home" class="logo" data-nav="home">
+        <span class="logo-icon">◈</span>
+        <span class="logo-text">DIGITAL CAREER AI</span>
+      </a>
+      <nav class="main-nav" id="main-nav">
+        <a href="#home" data-nav="home" class="nav-link active">Басты бет</a>
+        <a href="#professions" data-nav="professions" class="nav-link">Цифрлық мамандықтар</a>
+        <a href="#analytics" data-nav="analytics" class="nav-link">Сұраныс пен статистика</a>
+        <a href="#assistant" data-nav="assistant" class="nav-link">AI Бағдарлаушы</a>
+        <a href="#news" data-nav="news" class="nav-link">Жаңалықтар</a>
+      </nav>
+      <div class="header-actions">
+        <button class="theme-toggle" id="theme-toggle" aria-label="Теманы ауыстыру" title="Қараңғы/жарық тема">
+          <i data-lucide="moon" class="icon-moon"></i>
+          <i data-lucide="sun" class="icon-sun"></i>
+        </button>
+        <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Мәзір">
+          <i data-lucide="menu"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- БАСТЫ БЕТ -->
+    <section id="home" class="page-section active">
+      <div class="hero">
+        <div class="hero-bg"></div>
+        <div class="container hero-content">
+          <div class="hero-text">
+            <h1 class="hero-title">Цифрлық мансаптың<br><span class="gradient-text">болашағын ашыңыз</span></h1>
+            <p class="hero-subtitle">Жаңа мамандықтарды зерттеңіз, еңбек нарығының үрдістерін талдаңыз және ертеңгі жұмыс күшін қалыптастыратын дағдыларды анықтаңыз.</p>
+            <div class="hero-actions">
+              <a href="#professions" class="btn btn-primary" data-nav="professions">Мамандықтарды зерттеу</a>
+              <a href="#assistant" class="btn btn-secondary" data-nav="assistant">Мансабыңызды табыңыз</a>
+            </div>
+          </div>
+          <div class="hero-visual">
+            <div class="hero-card glass">
+              <div class="hero-stat">
+                <span class="stat-value">10+</span>
+                <span class="stat-label">Цифрлық мамандық</span>
+              </div>
+              <div class="hero-stat">
+                <span class="stat-value">AI</span>
+                <span class="stat-label">Мансап кеңесшісі</span>
+              </div>
+              <div class="hero-stat">
+                <span class="stat-value">ҚР + Әлем</span>
+                <span class="stat-label">Нарық талдауы</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="container section-block">
+        <h2 class="section-title">Неге DIGITAL CAREER AI?</h2>
+        <p class="section-desc">Бұл интеллектуалды білім беру платформасы цифрлық мансап туралы ақпаратты, еңбек нарығын талдауды және жеке AI мансап кеңестерін бір жерде біріктіреді. Қазақстандағы студенттер мен жастарға арналған.</p>
+        <div class="features-grid">
+          <div class="feature-card glass">
+            <div class="feature-icon"><i data-lucide="briefcase"></i></div>
+            <h3>Мамандықтар каталогы</h3>
+            <p>Сұранысы жоғары цифрлық мамандықтардың толық сипаттамасы, дағдылары және оқу жолдары.</p>
+          </div>
+          <div class="feature-card glass">
+            <div class="feature-icon"><i data-lucide="bar-chart-3"></i></div>
+            <h3>Еңбек нарығы аналитикасы</h3>
+            <p>Интерактивті графиктер мен кестелер арқылы сұраныс үрдістерін және болашақ дағдыларды зерттеңіз.</p>
+          </div>
+          <div class="feature-card glass">
+            <div class="feature-icon"><i data-lucide="bot"></i></div>
+            <h3>AI Бағдарлау</h3>
+            <p>Жеке ұсыныстар және цифрлық мансап туралы сұрақтарыңызға жауап беретін чатбот.</p>
+          </div>
+          <div class="feature-card glass">
+            <div class="feature-icon"><i data-lucide="newspaper"></i></div>
+            <h3>Жаңалықтар мен медиа</h3>
+            <p>Технология жаңалықтары, галерея, бейне және аудио ресурстар.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="container section-block">
+        <h2 class="section-title">Таңдаулы цифрлық мамандықтар</h2>
+        <div class="featured-grid" id="featured-professions"></div>
+        <div class="text-center mt-lg">
+          <a href="#professions" class="btn btn-outline" data-nav="professions">Барлық мамандықтар</a>
+        </div>
+      </div>
+
+      <div class="container section-block">
+        <div class="cta-banner glass">
+          <div>
+            <h2>Болашағыңызды зерттеуге дайынсыз ба?</h2>
+            <p>Қысқа сауалнаманы толтырып, AI көмекшісінен жеке мансап ұсыныстарын алыңыз.</p>
+          </div>
+          <a href="#assistant" class="btn btn-primary" data-nav="assistant">Бастау</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ЦИФРЛЫҚ МАМАНДЫҚТАР -->
+    <section id="professions" class="page-section">
+      <div class="container">
+        <div class="page-header">
+          <h1 class="page-title">Цифрлық мамандықтар</h1>
+          <p class="page-desc">Сұранысы жоғары цифрлық мансаптарды зерттеңіз. Іздеу, сүзгілеу және сұрыптау арқылы дағдылар, құралдар мен мүмкіндіктер туралы біліңіз.</p>
+        </div>
+
+        <div class="controls-bar glass">
+          <div class="search-box">
+            <i data-lucide="search"></i>
+            <input type="text" id="profession-search" placeholder="Мамандықтарды іздеу..." />
+          </div>
+          <div class="filters">
+            <select id="filter-category">
+              <option value="all">Барлық санаттар</option>
+              <option value="Әзірлеу">Әзірлеу</option>
+              <option value="Деректер және AI">Деректер және AI</option>
+              <option value="Қауіпсіздік">Қауіпсіздік</option>
+              <option value="Дизайн">Дизайн</option>
+              <option value="Инфрақұрылым">Инфрақұрылым</option>
+              <option value="Маркетинг">Маркетинг</option>
+            </select>
+            <select id="filter-demand">
+              <option value="all">Барлық сұраныс деңгейі</option>
+              <option value="Өте жоғары">Өте жоғары</option>
+              <option value="Жоғары">Жоғары</option>
+              <option value="Орташа">Орташа</option>
+            </select>
+            <select id="sort-professions">
+              <option value="name-asc">Атауы А–Я</option>
+              <option value="name-desc">Атауы Я–А</option>
+              <option value="demand-desc">Сұраныс: жоғары → төмен</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="professions-grid" id="professions-grid"></div>
+        <div class="empty-state hidden" id="professions-empty">
+          <i data-lucide="search-x"></i>
+          <p>Сүзгілерге сәйкес мамандық табылмады.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- СҰРАНЫС ПЕН СТАТИСТИКА -->
+    <section id="analytics" class="page-section">
+      <div class="container">
+        <div class="page-header">
+          <h1 class="page-title">Сұраныс пен статистика</h1>
+          <p class="page-desc">Цифрлық мамандықтарға сұранысты зерттеуге арналған интерактивті аналитика. Графиктер мен кестелер демонстрациялық деректерді пайдаланады (WEF, OECD, ILO және ұлттық көздер негізінде). Ресми зерттеу емес.</p>
+        </div>
+
+        <div class="stats-row" id="analytics-stats">
+          <div class="stat-card glass">
+            <span class="stat-number" id="stat-professions">10</span>
+            <span class="stat-label">Талданған мамандық</span>
+          </div>
+          <div class="stat-card glass">
+            <span class="stat-number" id="stat-top">AI инженері</span>
+            <span class="stat-label">Ең жоғары сұраныс</span>
+          </div>
+          <div class="stat-card glass">
+            <span class="stat-number" id="stat-skill">AI / ML</span>
+            <span class="stat-label">Топ дағды</span>
+          </div>
+          <div class="stat-card glass">
+            <span class="stat-number positive" id="stat-trend">↑ Өсуде</span>
+            <span class="stat-label">Жалпы үрдіс</span>
+          </div>
+        </div>
+
+        <div class="charts-grid">
+          <div class="chart-card glass">
+            <h3>Мамандықтар бойынша сұраныс</h3>
+            <canvas id="chart-bar"></canvas>
+          </div>
+          <div class="chart-card glass">
+            <h3>Сұраныс үрдісі (демо)</h3>
+            <canvas id="chart-line"></canvas>
+          </div>
+          <div class="chart-card glass">
+            <h3>Мамандық санаттары</h3>
+            <canvas id="chart-doughnut"></canvas>
+          </div>
+          <div class="chart-card glass">
+            <h3>Негізгі дағдылардың маңыздылығы</h3>
+            <canvas id="chart-skills"></canvas>
+          </div>
+        </div>
+
+        <div class="table-section glass">
+          <div class="table-header">
+            <h3>Мамандықтар кестесі</h3>
+            <input type="text" id="table-search" placeholder="Кестеден іздеу..." />
+          </div>
+          <div class="table-wrapper">
+            <table id="analytics-table">
+              <thead>
+                <tr>
+                  <th data-sort="profession">Мамандық</th>
+                  <th data-sort="industry">Сала</th>
+                  <th data-sort="skills">Негізгі дағдылар</th>
+                  <th data-sort="demand">Сұраныс</th>
+                  <th data-sort="trend">Үрдіс</th>
+                  <th data-sort="region">Аймақ</th>
+                </tr>
+              </thead>
+              <tbody id="analytics-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="forecast-section glass">
+          <h3>Сұранысты болжау демонстрациясы</h3>
+          <p class="note">Бұл бөлімде <strong>«Демонстрациялық деректер»</strong> пайдаланылады. Олар WEF Future of Jobs, OECD, ILO есептеріне негізделген білім беру мақсатындағы мысалдар. Ресми болжау немесе зерттеу емес.</p>
+          <div class="forecast-grid">
+            <div>
+              <h4>Әдістеме (қарапайым)</h4>
+              <ul>
+                <li>Тарихи көрсеткіштер ашық есептерден алынған (2018–2023).</li>
+                <li>Ағымдағы салыстырмалы сұраныс деңгейлері демонстрация үшін берілген.</li>
+                <li>Болашақ бағытты көрсету үшін қарапайым сызықтық экстраполяция қолданылған.</li>
+                <li>Нақты шешімдер үшін ресми статистиканы пайдаланыңыз.</li>
+              </ul>
+            </div>
+            <div>
+              <h4>Негізгі дереккөздер</h4>
+              <ul class="source-list">
+                <li><a href="https://www.weforum.org/publications/the-future-of-jobs-report-2023/" target="_blank" rel="noopener">World Economic Forum – Future of Jobs 2023</a></li>
+                <li><a href="https://www.oecd.org/digital/" target="_blank" rel="noopener">OECD – Digital Economy</a></li>
+                <li><a href="https://www.ilo.org/" target="_blank" rel="noopener">International Labour Organization</a></li>
+                <li><a href="https://stat.gov.kz/" target="_blank" rel="noopener">ҚР Ұлттық статистика бюросы</a></li>
+                <li><a href="https://www.enbek.kz/" target="_blank" rel="noopener">Enbek.kz – Жұмыспен қамту платформасы</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- AI МАМАНДЫҚ БАҒДАРЛАУШЫСЫ -->
+    <section id="assistant" class="page-section">
+      <div class="container">
+        <div class="page-header">
+          <h1 class="page-title">AI Мамандық бағдарлаушысы</h1>
+          <p class="page-desc">Бірнеше сұраққа жауап беріп, жеке мансап ұсыныстарын алыңыз немесе цифрлық мамандықтар туралы чатботпен сөйлесіңіз.</p>
+        </div>
+
+        <div class="assistant-layout">
+          <div class="assistant-panel glass">
+            <h2><i data-lucide="clipboard-list"></i> Мансап ұсыныс сауалнамасы</h2>
+            <div id="quiz-container">
+              <div class="quiz-step" data-step="1">
+                <h3>1. Сізді не қызықтырады?</h3>
+                <div class="quiz-options" data-group="interests">
+                  <label class="quiz-option"><input type="checkbox" value="coding" /> Бағдарлама мен қосымшалар жасау</label>
+                  <label class="quiz-option"><input type="checkbox" value="data" /> Деректерді талдау және үлгілерді табу</label>
+                  <label class="quiz-option"><input type="checkbox" value="ai" /> Жасанды интеллект және ML</label>
+                  <label class="quiz-option"><input type="checkbox" value="security" /> Жүйелер мен деректерді қорғау</label>
+                  <label class="quiz-option"><input type="checkbox" value="design" /> Пайдаланушы тәжірибесін жасау</label>
+                  <label class="quiz-option"><input type="checkbox" value="cloud" /> Бұлт және инфрақұрылым</label>
+                  <label class="quiz-option"><input type="checkbox" value="marketing" /> Цифрлық маркетинг және өсу</label>
+                  <label class="quiz-option"><input type="checkbox" value="blockchain" /> Блокчейн және Web3</label>
+                </div>
+              </div>
+              <div class="quiz-step hidden" data-step="2">
+                <h3>2. Ең күшті дағдыларыңыз</h3>
+                <div class="quiz-options" data-group="skills">
+                  <label class="quiz-option"><input type="checkbox" value="logic" /> Логикалық ойлау және мәселе шешу</label>
+                  <label class="quiz-option"><input type="checkbox" value="math" /> Математика және статистика</label>
+                  <label class="quiz-option"><input type="checkbox" value="creativity" /> Шығармашылық және визуалды дизайн</label>
+                  <label class="quiz-option"><input type="checkbox" value="communication" /> Қарым-қатынас және жазу</label>
+                  <label class="quiz-option"><input type="checkbox" value="systems" /> Жүйелік ойлау</label>
+                  <label class="quiz-option"><input type="checkbox" value="learning" /> Жаңа құралдарды тез үйрену</label>
+                </div>
+              </div>
+              <div class="quiz-step hidden" data-step="3">
+                <h3>3. Қалаулы жұмыс әрекеттері</h3>
+                <div class="quiz-options" data-group="activities">
+                  <label class="quiz-option"><input type="radio" name="activity" value="build" /> Өнімдерді жасау және шығару</label>
+                  <label class="quiz-option"><input type="radio" name="activity" value="analyze" /> Зерттеу және талдау</label>
+                  <label class="quiz-option"><input type="radio" name="activity" value="protect" /> Жүйелерді қорғау және бақылау</label>
+                  <label class="quiz-option"><input type="radio" name="activity" value="design" /> Интерфейстер мен тәжірибелерді жобалау</label>
+                  <label class="quiz-option"><input type="radio" name="activity" value="automate" /> Процестерді автоматтандыру</label>
+                  <label class="quiz-option"><input type="radio" name="activity" value="grow" /> Аудитория мен кірісті өсіру</label>
+                </div>
+              </div>
+              <div class="quiz-step hidden" data-step="4">
+                <h3>4. Қалаулы орта</h3>
+                <div class="quiz-options" data-group="environment">
+                  <label class="quiz-option"><input type="radio" name="env" value="startup" /> Стартап / жылдам қарқын</label>
+                  <label class="quiz-option"><input type="radio" name="env" value="corp" /> Үлкен компания / құрылымды</label>
+                  <label class="quiz-option"><input type="radio" name="env" value="remote" /> Қашықтан / икемді</label>
+                  <label class="quiz-option"><input type="radio" name="env" value="research" /> Зерттеу / академиялық</label>
+                </div>
+              </div>
+              <div class="quiz-step hidden" data-step="5">
+                <h3>5. Тәжірибе деңгейі</h3>
+                <div class="quiz-options" data-group="experience">
+                  <label class="quiz-option"><input type="radio" name="exp" value="beginner" /> Бастаушы / Студент</label>
+                  <label class="quiz-option"><input type="radio" name="exp" value="intermediate" /> Біраз жобалар / курстар</label>
+                  <label class="quiz-option"><input type="radio" name="exp" value="advanced" /> Кәсіби тәжірибе</label>
+                </div>
+              </div>
+              <div class="quiz-nav">
+                <button class="btn btn-outline" id="quiz-prev" disabled>Алдыңғы</button>
+                <span class="quiz-progress" id="quiz-progress">1 / 5 қадам</span>
+                <button class="btn btn-primary" id="quiz-next">Келесі</button>
+              </div>
+            </div>
+            <div id="quiz-results" class="hidden">
+              <h3>Сізге арналған ұсыныстар</h3>
+              <p class="note">Сәйкестік пайызы — жауаптарыңызға негізделген шамамен көрсеткіш, ғылыми расталған бағалау емес.</p>
+              <div id="recommendations-list"></div>
+              <button class="btn btn-outline mt-md" id="quiz-restart">Қайта өту</button>
+            </div>
+          </div>
+
+          <div class="assistant-panel glass chatbot-panel">
+            <div class="chatbot-header">
+              <h2><i data-lucide="message-circle"></i> AI Чатбот</h2>
+              <span class="mode-badge" id="chat-mode-badge">Демо режим</span>
+            </div>
+            <div class="chat-messages" id="chat-messages">
+              <div class="chat-msg assistant">
+                <div class="msg-avatar">AI</div>
+                <div class="msg-content">
+                  Сәлеметсіз бе! Мен DIGITAL CAREER AI көмекшісімін. Цифрлық мамандықтар, дағдылар, оқу жолдары немесе еңбек нарығы туралы сұраңыз.
+                  <div class="quick-questions">
+                    <button class="quick-q" data-q="Қандай IT мамандығын таңдау керек?">Қандай IT мамандығын таңдау керек?</button>
+                    <button class="quick-q" data-q="Деректер талдаушысы қалай болуға болады?">Деректер талдаушысы қалай болуға болады?</button>
+                    <button class="quick-q" data-q="2030 жылы қандай дағдылар маңызды болады?">2030 жылы қандай дағдылар маңызды?</button>
+                    <button class="quick-q" data-q="Киберқауіпсіздік перспективалы мамандық па?">Киберқауіпсіздік перспективалы ма?</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="chat-input-area">
+              <input type="text" id="chat-input" placeholder="Сұрағыңызды жазыңыз..." autocomplete="off" />
+              <button class="btn btn-primary" id="chat-send" aria-label="Жіберу"><i data-lucide="send"></i></button>
+            </div>
+            <div class="chat-status" id="chat-status"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ЖАҢАЛЫҚТАР ЖӘНЕ МУЛЬТИМЕДИА -->
+    <section id="news" class="page-section">
+      <div class="container">
+        <div class="page-header">
+          <h1 class="page-title">Жаңалықтар және мультимедиа</h1>
+          <p class="page-desc">Технология мен еңбек нарығы жаңалықтарын қадағалаңыз, галереяны қараңыз, бейне және аудионы басқарыңыз.</p>
+        </div>
+
+        <div class="news-section">
+          <div class="section-toolbar">
+            <h2>Технология және мансап жаңалықтары</h2>
+            <div class="toolbar-actions">
+              <input type="text" id="news-search" placeholder="Жаңалықтарды іздеу..." />
+              <select id="news-category">
+                <option value="all">Барлық санаттар</option>
+                <option value="AI & Innovation">AI және инновация</option>
+                <option value="Labor Market">Еңбек нарығы</option>
+                <option value="Technology">Технология</option>
+                <option value="Cybersecurity">Киберқауіпсіздік</option>
+                <option value="Data">Деректер</option>
+                <option value="Design">Дизайн</option>
+              </select>
+              <button class="btn btn-outline btn-sm" id="news-refresh"><i data-lucide="refresh-cw"></i> Жаңарту</button>
+            </div>
+          </div>
+          <div class="news-status" id="news-status"></div>
+          <div class="news-grid" id="news-grid"></div>
+        </div>
+
+        <div class="media-section">
+          <h2>Фотогалерея</h2>
+          <div class="gallery-grid" id="gallery-grid">
+            <div class="gallery-item" style="background: linear-gradient(135deg,#1e3a5f,#0f172a);">
+              <div class="gallery-overlay"><span>AI және нейрондық желілер</span></div>
+            </div>
+            <div class="gallery-item" style="background: linear-gradient(135deg,#4c1d95,#1e1b4b);">
+              <div class="gallery-overlay"><span>Цифрлық жұмыс орны</span></div>
+            </div>
+            <div class="gallery-item" style="background: linear-gradient(135deg,#0e7490,#164e63);">
+              <div class="gallery-overlay"><span>Деректерді талдау</span></div>
+            </div>
+            <div class="gallery-item" style="background: linear-gradient(135deg,#9f1239,#4c0519);">
+              <div class="gallery-overlay"><span>Киберқауіпсіздік</span></div>
+            </div>
+            <div class="gallery-item" style="background: linear-gradient(135deg,#065f46,#022c22);">
+              <div class="gallery-overlay"><span>Бұлттық инфрақұрылым</span></div>
+            </div>
+            <div class="gallery-item" style="background: linear-gradient(135deg,#7c2d12,#431407);">
+              <div class="gallery-overlay"><span>UX/UI дизайн</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="media-section">
+          <h2>Бейне бөлімі</h2>
+          <div class="video-wrapper glass">
+            <div class="video-player">
+              <video id="main-video" controls>
+                <source src="" type="video/mp4" />
+                Браузеріңіз бейне тегін қолдамайды.
+              </video>
+              <p class="video-hint">Жергілікті бейне файлын жүктеп, мұнда алдын ала қараңыз немесе тікелей бейне URL енгізіңіз.</p>
+              <div class="video-controls-extra">
+                <input type="file" id="video-upload" accept="video/*" />
+                <input type="url" id="video-url" placeholder="Немесе бейне URL (mp4)..." />
+                <button class="btn btn-outline btn-sm" id="video-load-url">URL жүктеу</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="media-section">
+          <h2>Фондық музыка</h2>
+          <div class="audio-player glass">
+            <div class="audio-info">
+              <i data-lucide="music"></i>
+              <span id="audio-title">Трек жүктелмеген</span>
+              <span class="audio-status" id="audio-status">Тоқтатылған</span>
+            </div>
+            <div class="audio-controls">
+              <button class="btn btn-icon" id="audio-play" title="Ойнату/Кідірту"><i data-lucide="play"></i></button>
+              <button class="btn btn-icon" id="audio-mute" title="Дыбыссыз"><i data-lucide="volume-2"></i></button>
+              <input type="range" id="audio-volume" min="0" max="1" step="0.05" value="0.5" />
+              <input type="file" id="audio-upload" accept="audio/*" />
+            </div>
+            <audio id="bg-audio"></audio>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal -->
+  <div class="modal" id="profession-modal">
+    <div class="modal-backdrop"></div>
+    <div class="modal-content glass">
+      <button class="modal-close" id="modal-close" aria-label="Жабу"><i data-lucide="x"></i></button>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="logo-icon">◈</span> DIGITAL CAREER AI
+        <p>Цифрлық мамандықтарға сұранысты зерттейтін және AI мансап бағдарлауын ұсынатын университеттік ICT жобасы.</p>
+      </div>
+      <div class="footer-links">
+        <h4>Навигация</h4>
+        <a href="#home" data-nav="home">Басты бет</a>
+        <a href="#professions" data-nav="professions">Мамандықтар</a>
+        <a href="#analytics" data-nav="analytics">Статистика</a>
+        <a href="#assistant" data-nav="assistant">AI Бағдарлаушы</a>
+        <a href="#news" data-nav="news">Жаңалықтар</a>
+      </div>
+      <div class="footer-meta">
+        <p>Дереккөздер: WEF, OECD, ILO, ҚР Ұлттық статистика бюросы, Enbek.kz. Демонстрациялық деректер арнайы белгіленген.</p>
+        <p>© 2025 DIGITAL CAREER AI — Білім беру жобасы</p>
+      </div>
+    </div>
+  </footer>
+
+  <button class="back-to-top" id="back-to-top" aria-label="Жоғарыға"><i data-lucide="chevron-up"></i></button>
+
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>
