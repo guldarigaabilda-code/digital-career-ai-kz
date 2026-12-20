@@ -531,5 +531,25 @@
   <script src="/js/news.js"></script>
   <script src="/js/multimedia.js"></script>
   <script src="/js/app.js"></script>
+  <script>
+  document.addEventListener('click', function (e) {
+    const link = e.target.closest('[data-nav]');
+    if (!link) return;
+    e.preventDefault();
+    const id = link.dataset.nav;
+    if (!id) return;
+
+    document.querySelectorAll('.page-section').forEach(s => s.classList.remove('active'));
+    const target = document.getElementById(id);
+    if (target) target.classList.add('active');
+
+    document.querySelectorAll('.nav-link').forEach(a => {
+      a.classList.toggle('active', a.dataset.nav === id);
+    });
+
+    history.pushState(null, '', '#' + id);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+</script>
 </body>
 </html>
