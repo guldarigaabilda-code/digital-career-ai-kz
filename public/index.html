@@ -1291,5 +1291,98 @@
     });
   })();
 </script>
+  <script>
+  (function () {
+    const grid = document.getElementById('news-grid');
+    const status = document.getElementById('news-status');
+    const search = document.getElementById('news-search');
+    const cat = document.getElementById('news-category');
+    const refresh = document.getElementById('news-refresh');
+
+    if (!grid) return;
+
+    const fallbackItems = [
+      {
+        title: 'Future of Jobs AI және деректер дағдыларына назар аударады',
+        summary: 'Ашық есептер AI, деректер және киберқауіпсіздік құзыреттеріне сұраныстың өсуін көрсетеді.',
+        link: 'https://www.weforum.org/publications/the-future-of-jobs-report-2023/',
+        date: '2023-05-01',
+        source: 'World Economic Forum',
+        category: 'Labor Market'
+      },
+      {
+        title: 'OECD цифрлық экономика және дағдылар шолуы',
+        summary: 'Цифрлық трансформация кезіндегі негізгі құзыреттер мен еңбек нарығының бейімделуі.',
+        link: 'https://www.oecd.org/en/topics/digital-economy.html',
+        date: '2024-01-01',
+        source: 'OECD',
+        category: 'Технология'
+      },
+      {
+        title: 'Enbek.kz — Қазақстандағы еңбек нарығы және мамандықтар порталы',
+        summary: 'Бос орындар, кәсіптік бағдар және сұранысқа ие бағыттар бойынша ресми платформа.',
+        link: 'https://www.enbek.kz/',
+        date: '2025-01-01',
+        source: 'Enbek.kz',
+        category: 'Labor Market'
+      }
+    ];
+
+    function render(items) {
+      if (!items.length) {
+        grid.innerHTML = '<p style="color:var(--text-muted)">Сүзгілерге сәйкес мақала жоқ.</p>';
+        return;
+      }
+      grid.innerHTML = items.map(item => `
+        <article class="news-card glass">
+          <span class="news-cat">${item.category || 'Технология'}</span>
+          <h3><a href="${item.link}" target="_blank" rel="noopener noreferrer">${item.title}</a></h3>
+          <p class="news-summary">${item.summary || ''}</p>
+          <div class="news-meta">
+            <span>${item.source || 'Дереккөз'}</span>
+            <span>${item.date || ''}</span>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function applyFilters() {
+      let list = [...fallbackItems];
+      const q = (search && search.value ? search.value : '').toLowerCase().trim();
+      const c = cat && cat.value ? cat.value : 'all';
+      if (q) list = list.filter(n => (n.title + ' ' + n.summary + ' ' + n.source).toLowerCase().includes(q));
+      if (c !== 'all') list = list.filter(n => n.category === c);
+      render(list);
+    }
+
+    async function loadWithFallback() {
+      if (status) status.textContent = 'Жаңалықтар жүктелуде...';
+      try {
+        const res = await fetch('/api/news');
+        if (!res.ok) throw new Error('no api');
+        const data = await res.json();
+        if (Array.isArray(data.items) && data.items.length) {
+          render(data.items);
+          if (status) status.textContent = `${data.items.length} мақала көрсетілуде.`;
+          return;
+        }
+        throw new Error('empty');
+      } catch (_) {
+        if (status) {
+          status.textContent = 'Статикалық хостинг: /api/news қолжетімсіз, ашық дереккөздерге сілтемесі бар офлайн тізім көрсетілуде.';
+        }
+        applyFilters();
+      }
+    }
+
+    search && search.addEventListener('input', applyFilters);
+    cat && cat.addEventListener('change', applyFilters);
+    refresh && refresh.addEventListener('click', loadWithFallback);
+
+    setTimeout(() => {
+      if (!grid.children.length) loadWithFallback();
+    }, 300);
+  })();
+</script>
 </body>
 </html>
