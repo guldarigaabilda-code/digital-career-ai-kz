@@ -470,9 +470,32 @@
       <button class="modal-close" id="modal-close" aria-label="Жабу"><i data-lucide="x"></i></button>
       <div id="modal-body"></div>
     </div>
+  </<!-- Кері байланыс формасы (талап бойынша) -->
+<section class="section" id="contact" style="padding: 3rem 0;">
+  <div class="container">
+    <div class="card glass" style="max-width: 600px; margin: 0 auto; padding: 2rem;">
+      <h2 style="margin-bottom: 0.5rem;">Кері байланыс</h2>
+      <p style="margin-bottom: 1.5rem; opacity: 0.8;">Жоба бойынша сұрақтарыңыз немесе ұсыныстарыңыз болса, хабарлама қалдырыңыз.</p>
+      <form onsubmit="event.preventDefault(); alert('Хабарламаңыз сәтті жіберілді!'); this.reset();">
+        <div style="margin-bottom: 1rem;">
+          <label style="display: block; margin-bottom: 0.4rem;">Аты-жөніңіз</label>
+          <input type="text" required placeholder="Мысалы: Асқар Серікұлы" style="width: 100%; padding: 0.75rem; border-radius: 8px; border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.05); color: inherit;">
+        </div>
+        <div style="margin-bottom: 1rem;">
+          <label style="display: block; margin-bottom: 0.4rem;">Электрондық пошта</label>
+          <input type="email" required placeholder="example@narxoz.kz" style="width: 100%; padding: 0.75rem; border-radius: 8px; border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.05); color: inherit;">
+        </div>
+        <div style="margin-bottom: 1.5rem;">
+          <label style="display: block; margin-bottom: 0.4rem;">Хабарлама</label>
+          <textarea rows="3" required placeholder="Сұрағыңызды немесе пікіріңізді жазыңыз..." style="width: 100%; padding: 0.75rem; border-radius: 8px; border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.05); color: inherit;"></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%;">Жіберу</button>
+      </form>
+    </div>
   </div>
+</section>
 
-  
+<footer class="site-footer">
   <div class="container footer-inner">
     <div class="footer-brand">
       <span class="logo-icon">◈</span> DIGITAL CAREER AI
@@ -491,10 +514,22 @@
       <a href="#assistant" data-nav="assistant">AI Бағдарлаушы</a>
       <a href="#news" data-nav="news">Жаңалықтар</a>
     </div>
-
-    <div class="footer-meta">
+ class="footer-meta">
       <p>Дереккөздер: WEF, OECD, ILO, ҚР Ұлттық статистика бюросы, Enbek.kz. Демонстрациялық деректер арнайы белгіленген.</p>
       <p>©️ 2026 DIGITAL CAREER AI — Білім беру жобасы. Авторлар: Әбілда Гүлдариға, Ахмет Амина.</p>
     </div>
   </div>
 </footer>
+
+<script src="/js/utils.js"></script>
+<script src="/js/theme.js"></script>
+<script src="/js/navigation.js"></script>
+<script src="/js/professions.js"></script>
+<script src="/js/analytics.js"></script>
+<script src="/js/career-assistant.js"></script>
+<script src="/js/chatbot.js"></script>
+<script src="/js/news.js"></script>
+<script src="/js/multimedia.js"></script>
+<script src="/js/app.js"></script>
+</body>
+</html>
