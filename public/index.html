@@ -1163,5 +1163,133 @@
     });
   })();
 </script>
+  <script>
+  (function () {
+    const replies = [
+      {
+        keys: ['мамандық', 'таңда', 'it', 'қай', 'бағыт'],
+        answer: 'Қызығушылығыңа қарай баста: деректер мен модельдер ұнаса — <b>AI инженері</b> немесе <b>Деректер талдаушысы</b>, жүйе мен қорғаныс ұнаса — <b>Киберқауіпсіздік маманы</b>, дизайн жақын болса — <b>UX/UI дизайнер</b>.'
+      },
+      {
+        keys: ['талдаушы', 'аналитик', 'sql', 'bi'],
+        answer: 'Деректер талдаушысы болу үшін <b>SQL</b>, <b>Power BI / Tableau</b> және базалық <b>Python</b> үйрен. Портфолиоға 2–3 ашық дашборд жасап қойған өте жақсы көмектеседі.'
+      },
+      {
+        keys: ['2030', 'дағды', 'болашақ', 'тренд'],
+        answer: '2030 жылға қарай негізгі дағдылар: AI-құралдармен жұмыс, деректер сауаттылығы, киберқауіпсіздік негіздері, бұлттық инфрақұрылым және сыни ойлау.'
+      },
+      {
+        keys: ['қауіпсіздік', 'кибер', 'security', 'перспектива'],
+        answer: 'Иә, киберқауіпсіздікте сұраныс өсіп келеді. Бастау үшін <b>Linux</b>, желі негіздері (TCP/IP, DNS) және <b>OWASP</b> қағидаларын қара.'
+      }
+    ];
+
+    function getReply(text) {
+      const q = text.toLowerCase();
+      const found = replies.find((r) => r.keys.some((k) => q.includes(k)));
+      if (found) return found.answer;
+      return 'Демо-режим: «<b>' + escapeHtml(text) + '</b>» бойынша DIGITAL CAREER AI платформасында мамандықтар карточкасын, статистика графиктерін және 5 қадамдық сауалнаманы салыстырып көр.';
+    }
+
+    function escapeHtml(s) {
+      return s.replace(/[&<>"']/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+    }
+
+    function getAssistantRoot() {
+      return document.getElementById('assistant') || document.body;
+    }
+
+    function getInput() {
+      const root = getAssistantRoot();
+      return (
+        document.getElementById('chat-input') ||
+        document.getElementById('chatbot-input') ||
+        root.querySelector('input[type="text"], input:not([type]), textarea')
+      );
+    }
+
+    function getMessagesBox() {
+      const root = getAssistantRoot();
+      let box =
+        document.getElementById('chat-messages') ||
+        document.getElementById('chatbot-messages') ||
+        root.querySelector('[class*="chat-messages"], [class*="messages"], [id*="messages"]');
+
+      if (!box) {
+        const input = getInput();
+        box = document.createElement('div');
+        box.id = 'safe-chat-messages';
+        box.style.cssText = 'display:flex;flex-direction:column;gap:8px;max-height:320px;overflow-y:auto;padding:10px 0;margin-bottom:10px;';
+        if (input && input.parentElement) {
+          input.parentElement.insertBefore(box, input);
+        } else {
+          root.appendChild(box);
+        }
+      }
+      return box;
+    }
+
+    function addBubble(who, htmlText) {
+      const box = getMessagesBox();
+      const el = document.createElement('div');
+      el.style.cssText =
+        who === 'user'
+          ? 'align-self:flex-end;max-width:85%;background:#4f46e5;color:#fff;padding:10px 14px;border-radius:14px;font-size:14px;'
+          : 'align-self:flex-start;max-width:90%;background:rgba(148,163,184,0.2);color:inherit;padding:10px 14px;border-radius:14px;font-size:14px;line-height:1.45;';
+      el.innerHTML = htmlText;
+      box.appendChild(el);
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function ask(text) {
+      const clean = (text || '').trim();
+      if (!clean) return;
+      addBubble('user', escapeHtml(clean));
+      const input = getInput();
+      if (input) input.value = '';
+      setTimeout(() => addBubble('ai', getReply(clean)), 200);
+    }
+
+    document.addEventListener(
+      'click',
+      (e) => {
+        const root = document.getElementById('assistant');
+        if (!root || !root.contains(e.target)) return;
+
+        const input = getInput();
+        if (input && (e.target === input || input.contains(e.target))) return;
+
+        // Кнопка отправки
+        const submitEl = e.target.closest('button[type="submit"], [id*="send"], [class*="send"]');
+        if (submitEl) {
+          e.preventDefault();
+          e.stopPropagation();
+          if (input) ask(input.value);
+          return;
+        }
+
+        // Любая карточка / чип / кнопка с готовым вопросом
+        const promptEl = e.target.closest('button, .chip, .suggestion, .prompt, [data-question], [class*="chip"], [class*="suggest"]');
+        if (promptEl) {
+          const text = (promptEl.dataset.question || promptEl.textContent || '').trim();
+          if (!text || /келесі|алдыңғы|нәтиже|қайта/i.test(text)) return;
+          e.preventDefault();
+          e.stopPropagation();
+          ask(text);
+        }
+      },
+      true
+    );
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== 'Enter') return;
+      const input = getInput();
+      if (input && document.activeElement === input) {
+        e.preventDefault();
+        ask(input.value);
+      }
+    });
+  })();
+</script>
 </body>
 </html>
