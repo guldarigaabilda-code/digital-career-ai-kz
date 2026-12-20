@@ -551,5 +551,67 @@
     window.scrollTo({ top: 0, behavior: 'smooth' });
   });
 </script>
+  <script>
+  // 1. Тема ауыстыру (қараңғы / ашық)
+  (function () {
+    const btn = document.getElementById('theme-toggle');
+    const saved = localStorage.getItem('theme') || 'dark';
+    document.documentElement.setAttribute('data-theme', saved);
+
+    if (btn) {
+      btn.addEventListener('click', () => {
+        const current = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', current);
+        localStorage.setItem('theme', current);
+      });
+    }
+  })();
+
+  // 2. Егер мамандықтар карточкалары бос болса, резервтік тізім шығару
+  (function () {
+    const grid = document.getElementById('professions-grid');
+    if (grid && grid.children.length === 0) {
+      const items = [
+        { name: 'AI инженері', cat: 'Деректер және AI', demand: 'Өте жоғары' },
+        { name: 'Деректер талдаушысы', cat: 'Деректер және AI', demand: 'Жоғары' },
+        { name: 'Киберқауіпсіздік маманы', cat: 'Қауіпсіздік', demand: 'Өте жоғары' },
+        { name: 'UX/UI дизайнер', cat: 'Дизайн', demand: 'Жоғары' }
+      ];
+      grid.innerHTML = items.map(i => `
+        <div class="feature-card glass">
+          <h3>${i.name}</h3>
+          <p><strong>Санат:</strong> ${i.cat}</p>
+          <p><strong>Сұраныс:</strong> ${i.demand}</p>
+        </div>
+      `).join('');
+    }
+  })();
+
+  // 3. Музыка батырмасы
+  (function () {
+    const playBtn = document.getElementById('audio-play');
+    const audio = document.getElementById('bg-audio');
+    const status = document.getElementById('audio-status');
+    if (playBtn && audio) {
+      playBtn.addEventListener('click', async () => {
+        if (audio.paused) {
+          try {
+            await audio.play();
+            if (status) status.textContent = 'Ойнап тұр';
+          } catch (e) {
+            if (status) status.textContent = 'Файл табылмады';
+          }
+        } else {
+          audio.pause();
+          if (status) status.textContent = 'Тоқтатылған';
+        }
+      });
+    }
+  })();
+
+  if (window.lucide && typeof window.lucide.createIcons === 'function') {
+    window.lucide.createIcons();
+  }
+</script>
 </body>
 </html>
