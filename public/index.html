@@ -937,5 +937,133 @@
     }
   })();
 </script>
+  <script>
+  (function () {
+    const profs = [
+      {
+        profession: 'AI инженері',
+        industry: 'Деректер және AI',
+        skills: 'Python, ML, LLM',
+        demand: 'Өте жоғары',
+        trend: '↑ Өсуде',
+        region: 'ҚР + Әлем',
+        desc: 'Жасанды интеллект модельдерін оқыту, деректер құбырын құру және LLM-шешімдерді өнімге енгізу.',
+        tools: 'Python, PyTorch, Hugging Face, Docker',
+        salary: 'Демо: 600 000 – 1 500 000 ₸'
+      },
+      {
+        profession: 'Деректер талдаушысы',
+        industry: 'Деректер және AI',
+        skills: 'SQL, BI, Python',
+        demand: 'Жоғары',
+        trend: '↑ Өсуде',
+        region: 'ҚР + Әлем',
+        desc: 'Бизнес көрсеткіштерін талдау, есептер мен дашбордтар дайындау, гипотезаларды тексеру.',
+        tools: 'SQL, Power BI / Tableau, Excel, Python',
+        salary: 'Демо: 400 000 – 950 000 ₸'
+      },
+      {
+        profession: 'Киберқауіпсіздік маманы',
+        industry: 'Қауіпсіздік',
+        skills: 'SOC, Желі, Pentest',
+        demand: 'Өте жоғары',
+        trend: '↑ Өсуде',
+        region: 'ҚР + Әлем',
+        desc: 'Шабуылдардың алдын алу, осалдықтарды тексеру, инциденттерге ден қою және деректерді қорғау.',
+        tools: 'SIEM, Linux, Wireshark, OWASP',
+        salary: 'Демо: 500 000 – 1 300 000 ₸'
+      },
+      {
+        profession: 'UX/UI дизайнер',
+        industry: 'Дизайн',
+        skills: 'Figma, Research',
+        demand: 'Жоғары',
+        trend: '→ Тұрақты',
+        region: 'ҚР + Әлем',
+        desc: 'Пайдаланушы сценарийлерін зерттеу, прототип жасау және түсінікті интерфейс жүйесін құру.',
+        tools: 'Figma, FigJam, Design Systems',
+        salary: 'Демо: 350 000 – 850 000 ₸'
+      },
+      {
+        profession: 'DevOps / Cloud инженер',
+        industry: 'Инфрақұрылым',
+        skills: 'Docker, K8s, AWS',
+        demand: 'Жоғары',
+        trend: '↑ Өсуде',
+        region: 'Әлем',
+        desc: 'Серверлерді автоматтандыру, CI/CD құру және бұлттық жүйелердің тұрақтылығын қамтамасыз ету.',
+        tools: 'Docker, Kubernetes, Terraform, GitHub Actions',
+        salary: 'Демо: 550 000 – 1 400 000 ₸'
+      }
+    ];
+
+    function ensureSafeModal() {
+      let box = document.getElementById('safe-prof-modal');
+      if (box) return box;
+
+      box = document.createElement('div');
+      box.id = 'safe-prof-modal';
+      box.style.cssText = [
+        'position:fixed',
+        'inset:0',
+        'z-index:99999',
+        'display:none',
+        'align-items:center',
+        'justify-content:center',
+        'padding:20px',
+        'background:rgba(15,23,42,0.72)',
+        'backdrop-filter:blur(6px)'
+      ].join(';');
+
+      box.innerHTML = `
+        <div id="safe-prof-card" style="position:relative;width:100%;max-width:560px;background:#ffffff;color:#0f172a;border-radius:20px;padding:24px;box-shadow:0 24px 60px rgba(0,0,0,0.35);">
+          <button id="safe-prof-close" type="button" style="position:absolute;top:14px;right:14px;width:36px;height:36px;border:none;border-radius:999px;background:#e2e8f0;color:#0f172a;font-size:20px;cursor:pointer;">×</button>
+          <div id="safe-prof-content"></div>
+        </div>
+      `;
+
+      document.body.appendChild(box);
+
+      box.addEventListener('click', (e) => {
+        if (e.target === box || e.target.id === 'safe-prof-close') {
+          box.style.display = 'none';
+        }
+      });
+
+      return box;
+    }
+
+    function openSafeModal(name) {
+      const item = profs.find(p => p.profession === name);
+      if (!item) return;
+
+      const box = ensureSafeModal();
+      const content = document.getElementById('safe-prof-content');
+      content.innerHTML = `
+        <div style="font-size:13px;font-weight:600;color:#4f46e5;margin-bottom:6px;">${item.industry} • ${item.region}</div>
+        <h2 style="margin:0 0 12px;font-size:24px;">${item.profession}</h2>
+        <p style="margin:0 0 14px;line-height:1.55;color:#334155;">${item.desc}</p>
+        <div style="display:grid;gap:8px;font-size:14px;">
+          <div><strong>Негізгі дағдылар:</strong> ${item.skills}</div>
+          <div><strong>Құралдар:</strong> ${item.tools}</div>
+          <div><strong>Сұраныс / Үрдіс:</strong> ${item.demand} (${item.trend})</div>
+          <div><strong>Бағдарламалық баға:</strong> ${item.salary}</div>
+        </div>
+      `;
+      box.style.display = 'flex';
+    }
+
+    document.addEventListener('click', (e) => {
+      const card = e.target.closest('#professions-grid .feature-card, .feature-card');
+      if (card) {
+        const title = card.querySelector('h3')?.textContent?.trim();
+        if (title) {
+          e.preventDefault();
+          openSafeModal(title);
+        }
+      }
+    }, true);
+  })();
+</script>
 </body>
 </html>
