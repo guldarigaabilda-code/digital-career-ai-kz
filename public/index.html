@@ -613,5 +613,45 @@
     window.lucide.createIcons();
   }
 </script>
+  <script>
+  (function () {
+    const data = [
+      { profession: 'AI инженері', industry: 'Деректер және AI', skills: 'Python, ML, LLM', demand: 'Өте жоғары', trend: '↑ Өсуде', region: 'ҚР + Әлем', score: 96, c1: '#3b82f6', c2: '#8b5cf6' },
+      { profession: 'Деректер талдаушысы', industry: 'Деректер және AI', skills: 'SQL, BI, Python', demand: 'Жоғары', trend: '↑ Өсуде', region: 'ҚР + Әлем', score: 88, c1: '#06b6d4', c2: '#3b82f6' },
+      { profession: 'Киберқауіпсіздік маманы', industry: 'Қауіпсіздік', skills: 'SOC, Желі, Pentest', demand: 'Өте жоғары', trend: '↑ Өсуде', region: 'ҚР + Әлем', score: 94, c1: '#10b981', c2: '#059669' },
+      { profession: 'UX/UI дизайнер', industry: 'Дизайн', skills: 'Figma, Research', demand: 'Жоғары', trend: '→ Тұрақты', region: 'ҚР + Әлем', score: 80, c1: '#f59e0b', c2: '#ec4899' },
+      { profession: 'DevOps / Cloud инженер', industry: 'Инфрақұрылым', skills: 'Docker, K8s, AWS', demand: 'Жоғары', trend: '↑ Өсуде', region: 'Әлем', score: 86, c1: '#6366f1', c2: '#06b6d4' }
+    ];
+
+    function makeFakeImg(title, c1, c2) {
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="320" viewBox="0 0 600 320">
+        <defs>
+          <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="${c1}"/>
+            <stop offset="100%" stop-color="${c2}"/>
+          </linearGradient>
+        </defs>
+        <rect width="600" height="320" rx="20" fill="url(#g)"/>
+        <circle cx="510" cy="70" r="95" fill="rgba(255,255,255,0.14)"/>
+        <circle cx="95" cy="275" r="120" fill="rgba(255,255,255,0.10)"/>
+        <text x="36" y="168" fill="#ffffff" font-family="Inter, Arial, sans-serif" font-size="34" font-weight="700">${title}</text>
+        <text x="36" y="212" fill="rgba(255,255,255,0.85)" font-family="Inter, Arial, sans-serif" font-size="20">DIGITAL CAREER AI • Demo</text>
+      </svg>`;
+      return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+    }
+
+    const grid = document.getElementById('professions-grid');
+    if (grid) {
+      grid.innerHTML = data.map(d => `
+        <div class="feature-card glass">
+          <img src="${makeFakeImg(d.industry, d.c1, d.c2)}" alt="${d.profession}" style="width:100%;height:150px;object-fit:cover;border-radius:12px;margin-bottom:12px;" />
+          <h3>${d.profession}</h3>
+          <p><strong>Дағдылар:</strong> ${d.skills}</p>
+          <p><strong>Сұраныс:</strong> ${d.demand}</p>
+        </div>
+      `).join('');
+    }
+  })();
+</script>
 </body>
 </html>
