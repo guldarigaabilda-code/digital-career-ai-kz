@@ -470,7 +470,7 @@
       <button class="modal-close" id="modal-close" aria-label="Жабу"><i data-lucide="x"></i></button>
       <div id="modal-body"></div>
     </div>
-  </<!-- Кері байланыс формасы (талап бойынша) -->
+  <!-- Кері байланыс формасы -->
 <section class="section" id="contact" style="padding: 3rem 0;">
   <div class="container">
     <div class="card glass" style="max-width: 600px; margin: 0 auto; padding: 2rem;">
@@ -479,15 +479,15 @@
       <form onsubmit="event.preventDefault(); alert('Хабарламаңыз сәтті жіберілді!'); this.reset();">
         <div style="margin-bottom: 1rem;">
           <label style="display: block; margin-bottom: 0.4rem;">Аты-жөніңіз</label>
-          <input type="text" required placeholder="Мысалы: Асқар Серікұлы" style="width: 100%; padding: 0.75rem; border-radius: 8px; border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.05); color: inherit;">
+          <input type="text" required placeholder="Мысалы: Асқар Серікұлы" style="width: 100%; padding: 0.75rem; border-radius: 8px; border: 1px solid rgba(150,150,150,0.3); background: transparent; color: inherit;">
         </div>
         <div style="margin-bottom: 1rem;">
           <label style="display: block; margin-bottom: 0.4rem;">Электрондық пошта</label>
-          <input type="email" required placeholder="example@narxoz.kz" style="width: 100%; padding: 0.75rem; border-radius: 8px; border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.05); color: inherit;">
+          <input type="email" required placeholder="example@narxoz.kz" style="width: 100%; padding: 0.75rem; border-radius: 8px; border: 1px solid rgba(150,150,150,0.3); background: transparent; color: inherit;">
         </div>
         <div style="margin-bottom: 1.5rem;">
           <label style="display: block; margin-bottom: 0.4rem;">Хабарлама</label>
-          <textarea rows="3" required placeholder="Сұрағыңызды немесе пікіріңізді жазыңыз..." style="width: 100%; padding: 0.75rem; border-radius: 8px; border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.05); color: inherit;"></textarea>
+          <textarea rows="3" required placeholder="Сұрағыңызды немесе пікіріңізді жазыңыз..." style="width: 100%; padding: 0.75rem; border-radius: 8px; border: 1px solid rgba(150,150,150,0.3); background: transparent; color: inherit;"></textarea>
         </div>
         <button type="submit" class="btn btn-primary" style="width: 100%;">Жіберу</button>
       </form>
@@ -514,7 +514,8 @@
       <a href="#assistant" data-nav="assistant">AI Бағдарлаушы</a>
       <a href="#news" data-nav="news">Жаңалықтар</a>
     </div>
- class="footer-meta">
+
+    <div class="footer-meta">
       <p>Дереккөздер: WEF, OECD, ILO, ҚР Ұлттық статистика бюросы, Enbek.kz. Демонстрациялық деректер арнайы белгіленген.</p>
       <p>©️ 2026 DIGITAL CAREER AI — Білім беру жобасы. Авторлар: Әбілда Гүлдариға, Ахмет Амина.</p>
     </div>
@@ -522,7 +523,6 @@
 </footer>
 
 <script src="/js/utils.js"></script>
-<script src="/js/theme.js"></script>
 <script src="/js/navigation.js"></script>
 <script src="/js/professions.js"></script>
 <script src="/js/analytics.js"></script>
@@ -531,5 +531,40 @@
 <script src="/js/news.js"></script>
 <script src="/js/multimedia.js"></script>
 <script src="/js/app.js"></script>
+
+<style>
+  body.light-mode, html[data-theme="light"] body {
+    background-color: #f8fafc !important;
+    color: #0f172a !important;
+  }
+  body.light-mode .glass, body.light-mode .card, body.light-mode .site-header, body.light-mode .site-footer {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    border-color: #e2e8f0 !important;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05) !important;
+  }
+  body.light-mode a, body.light-mode h1, body.light-mode h2, body.light-mode h3, body.light-mode h4, body.light-mode p, body.light-mode span {
+    color: #0f172a !important;
+  }
+</style>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    if (window.lucide) lucide.createIcons();
+    const btn = document.getElementById('theme-toggle');
+    if (btn) {
+      btn.onclick = function() {
+        document.body.classList.toggle('light-mode');
+        const isLight = document.body.classList.contains('light-mode');
+        document.documentElement.setAttribute('data-theme', isLight ? 'light' : 'dark');
+        localStorage.setItem('theme', isLight ? 'light' : 'dark');
+      };
+      if (localStorage.getItem('theme') === 'light') {
+        document.body.classList.add('light-mode');
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+    }
+  });
+</script>
 </body>
 </html>
