@@ -653,5 +653,145 @@
     }
   })();
 </script>
+  <script>
+  (function () {
+    // 1. Статистиканың 4 графигін де салу
+    const profs = [
+      { name: 'AI инженері', score: 96, cat: 'Деректер және AI', skill: 95 },
+      { name: 'Деректер талдаушысы', score: 88, cat: 'Деректер және AI', skill: 85 },
+      { name: 'Киберқауіпсіздік', score: 94, cat: 'Қауіпсіздік', skill: 90 },
+      { name: 'UX/UI дизайнер', score: 80, cat: 'Дизайн', skill: 75 },
+      { name: 'DevOps / Cloud', score: 86, cat: 'Инфрақұрылым', skill: 84 }
+    ];
+
+    function renderCharts() {
+      if (!window.Chart) return;
+
+      const makeChart = (id, config) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        const existing = Chart.getChart(el);
+        if (existing) existing.destroy();
+        new Chart(el, config);
+      };
+
+      makeChart('chart-bar', {
+        type: 'bar',
+        data: {
+          labels: profs.map(p => p.name),
+          datasets: [{ label: 'Сұраныс (демо)', data: profs.map(p => p.score) }]
+        },
+        options: { responsive: true, scales: { y: { beginAtZero: true, max: 100 } } }
+      });
+
+      makeChart('chart-line', {
+        type: 'line',
+        data: {
+          labels: ['2021', '2022', '2023', '2024', '2025', '2026'],
+          datasets: [{ label: 'Үрдіс (демо)', data: [52, 60, 68, 77, 86, 94] }]
+        },
+        options: { responsive: true }
+      });
+
+      makeChart('chart-doughnut', {
+        type: 'doughnut',
+        data: {
+          labels: ['AI & Деректер', 'Қауіпсіздік', 'Дизайн', 'Инфрақұрылым'],
+          datasets: [{ data: [35, 25, 20, 20] }]
+        },
+        options: { responsive: true }
+      });
+
+      makeChart('chart-skills', {
+        type: 'radar',
+        data: {
+          labels: ['AI/ML', 'SQL/BI', 'Қауіпсіздік', 'UX/UI', 'Бұлт'],
+          datasets: [{ label: 'Маңыздылық', data: [95, 85, 90, 75, 84] }]
+        },
+        options: { responsive: true, scales: { r: { beginAtZero: true, max: 100 } } }
+      });
+    }
+
+    // 2. 5 қадамдық сауалнаманы (анкетаны) іске қосу
+    const steps = Array.from(document.querySelectorAll('#quiz-container .quiz-step'));
+    const prevBtn = document.getElementById('quiz-prev');
+    const nextBtn = document.getElementById('quiz-next');
+    const progressEl = document.getElementById('quiz-progress');
+    const quizContainer = document.getElementById('quiz-container');
+    const resultsBox = document.getElementById('quiz-results');
+    const recList = document.getElementById('recommendations-list');
+    const restartBtn = document.getElementById('quiz-restart');
+
+    let currentStep = 0;
+
+    function updateStep() {
+      steps.forEach((step, idx) => step.classList.toggle('hidden', idx !== currentStep));
+      if (prevBtn) prevBtn.disabled = currentStep === 0;
+      if (progressEl) progressEl.textContent = `${currentStep + 1} / ${steps.length} қадам`;
+      if (nextBtn) nextBtn.textContent = currentStep === steps.length - 1 ? 'Нәтижені көру' : 'Келесі';
+    }
+
+    function showResults() {
+      const checked = Array.from(document.querySelectorAll('#quiz-container input:checked')).map(i => i.value);
+      const recs = [
+        { title: 'AI инженері', match: checked.includes('ai') || checked.includes('coding') ? '95%' : '82%' },
+        { title: 'DevOps / Cloud инженер', match: checked.includes('cloud') ? '94%' : '78%' },
+        { title: 'Киберқауіпсіздік маманы', match: checked.includes('security') ? '93%' : '76%' }
+      ];
+      if (recList) {
+        recList.innerHTML = recs.map(r => `
+          <div class="feature-card glass" style="margin-bottom:10px;">
+            <strong>${r.title}</strong> — сәйкестік: ${r.match}
+          </div>
+        `).join('');
+      }
+      if (quizContainer) quizContainer.classList.add('hidden');
+      if (resultsBox) resultsBox.classList.remove('hidden');
+    }
+
+    if (prevBtn) {
+      prevBtn.addEventListener('click', () => {
+        if (currentStep > 0) {
+          currentStep--;
+          updateStep();
+        }
+      });
+    }
+
+    if (nextBtn) {
+      nextBtn.addEventListener('click', () => {
+        if (currentStep < steps.length - 1) {
+          currentStep++;
+          updateStep();
+        } else {
+          showResults();
+        }
+      });
+    }
+
+    if (restartBtn) {
+      restartBtn.addEventListener('click', () => {
+        document.querySelectorAll('#quiz-container input').forEach(i => (i.checked = false));
+        currentStep = 0;
+        if (resultsBox) resultsBox.classList.add('hidden');
+        if (quizContainer) quizContainer.classList.remove('hidden');
+        updateStep();
+      });
+    }
+
+    updateStep();
+    renderCharts();
+
+    window.addEventListener('sectionchange', (e) => {
+      if (e.detail && e.detail.id === 'analytics') {
+        setTimeout(renderCharts, 50);
+      }
+    });
+
+    document.querySelectorAll('[data-nav="analytics"]').forEach(el => {
+      el.addEventListener('click', () => setTimeout(renderCharts, 100));
+    });
+  })();
+</script>
 </body>
 </html>
