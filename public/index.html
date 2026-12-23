@@ -1384,5 +1384,63 @@
     }, 300);
   })();
 </script>
+  <script>
+(function () {
+  const items = [
+    { name: 'AI инженері', cat: 'Деректер және AI', demand: 'Өте жоғары', rank: 3, skills: 'Python, ML, LLM', region: 'ҚР + Әлем', desc: 'Жасанды интеллект модельдерін оқыту және LLM-шешімдерді енгізу.' },
+    { name: 'Деректер талдаушысы', cat: 'Деректер және AI', demand: 'Жоғары', rank: 2, skills: 'SQL, BI, Python', region: 'ҚР + Әлем', desc: 'Деректерді талдау, дашбордтар және болжамдар жасау.' },
+    { name: 'Киберқауіпсіздік маманы', cat: 'Қауіпсіздік', demand: 'Өте жоғары', rank: 3, skills: 'SOC, Желі, Pentest', region: 'ҚР + Әлем', desc: 'Жүйелер мен деректерді шабуылдардан қорғау.' },
+    { name: 'UX/UI дизайнер', cat: 'Дизайн', demand: 'Жоғары', rank: 2, skills: 'Figma, Research', region: 'ҚР + Әлем', desc: 'Интерфейстер, прототиптер және пайдаланушы тәжірибесі.' },
+    { name: 'DevOps / Cloud инженер', cat: 'Инфрақұрылым', demand: 'Жоғары', rank: 2, skills: 'Docker, K8s, AWS', region: 'Әлем', desc: 'Бұлттық инфрақұрылым және CI/CD автоматтандыру.' },
+    { name: 'Full-Stack әзірлеуші', cat: 'Әзірлеу', demand: 'Жоғары', rank: 2, skills: 'JS/TS, React, Node.js', region: 'ҚР + Әлем', desc: 'Веб-қосымшалардың клиенттік және серверлік бөлігі.' },
+    { name: 'Growth / Digital маркетолог', cat: 'Маркетинг', demand: 'Орташа', rank: 1, skills: 'Analytics, SEO, Ads', region: 'ҚР', desc: 'Цифрлық арналар арқылы өнімді жылжыту және аналитика.' }
+  ];
+
+  const searchEl = document.getElementById('profession-search');
+  const catEl = document.getElementById('filter-category');
+  const demandEl = document.getElementById('filter-demand');
+  const sortEl = document.getElementById('sort-professions');
+  const gridEl = document.getElementById('professions-grid');
+  const emptyEl = document.getElementById('professions-empty');
+  if (!gridEl) return;
+
+  function render() {
+    const q = (searchEl?.value || '').trim().toLowerCase();
+    const cat = catEl?.value || 'all';
+    const demand = demandEl?.value || 'all';
+    const sort = sortEl?.value || 'name-asc';
+
+    let list = items.filter(p =>
+      (!q || p.name.toLowerCase().includes(q) || p.skills.toLowerCase().includes(q) || p.cat.toLowerCase().includes(q)) &&
+      (cat === 'all' || p.cat === cat) &&
+      (demand === 'all' || p.demand === demand)
+    );
+
+    if (sort === 'name-asc') list.sort((a, b) => a.name.localeCompare(b.name, 'kk'));
+    if (sort === 'name-desc') list.sort((a, b) => b.name.localeCompare(a.name, 'kk'));
+    if (sort === 'demand-desc') list.sort((a, b) => b.rank - a.rank || a.name.localeCompare(b.name, 'kk'));
+
+    gridEl.innerHTML = list.map(p => `
+      <div class="feature-card glass">
+        <h3>${p.name}</h3>
+        <p><strong>Санат:</strong> ${p.cat}</p>
+        <p><strong>Дағдылар:</strong> ${p.skills}</p>
+        <p><strong>Сұраныс:</strong> ${p.demand}</p>
+        <p style="opacity:0.85;margin-top:6px;">${p.desc}</p>
+      </div>
+    `).join('');
+
+    if (emptyEl) emptyEl.classList.toggle('hidden', list.length > 0);
+  }
+
+  [searchEl, catEl, demandEl, sortEl].forEach(el => {
+    if (!el) return;
+    el.addEventListener('input', render);
+    el.addEventListener('change', render);
+  });
+
+  render();
+})();
+</script>
 </body>
 </html>
